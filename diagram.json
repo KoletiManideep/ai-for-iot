@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "author": "LD7182 Smart Agriculture – ESP32 DevKit V1 MATCHED",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 200,
+      "left": 280,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 30,
+      "left": 60,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 20,
+      "left": 530,
+      "attrs": { "i2cAddress": "0x27", "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_N",
+      "top": 460,
+      "left": 60,
+      "attrs": { "label": "N-Nitrogen(0-140)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_P",
+      "top": 545,
+      "left": 60,
+      "attrs": { "label": "P-Phosphorus(5-145)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_K",
+      "top": 630,
+      "left": 60,
+      "attrs": { "label": "K-Potassium(5-205)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_PH",
+      "top": 715,
+      "left": 60,
+      "attrs": { "label": "Soil-pH(3.5-9.9)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_RAIN",
+      "top": 800,
+      "left": 60,
+      "attrs": { "label": "Rainfall-mm(20-300)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 140,
+      "left": 790,
+      "attrs": { "color": "green", "label": "WiFi-OK" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 220,
+      "left": 790,
+      "attrs": { "color": "red", "label": "WiFi-Fail" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_green",
+      "top": 140,
+      "left": 710,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_red",
+      "top": 220,
+      "left": 710,
+      "attrs": { "value": "220" }
+    }
+  ],
+
+  "connections": [
+    ["esp:3V3",     "dht1:VCC",     "red",    ["h-60","v-140"]],
+    ["esp:GND.1",   "dht1:GND",     "black",  ["h-80","v-160"]],
+    ["esp:D4",      "dht1:SDA",     "green",  ["h-40","v-120"]],
+
+    ["esp:3V3",     "lcd1:VCC",     "red",    ["h60","v-160"]],
+    ["esp:GND.1",   "lcd1:GND",     "black",  ["h80","v-180"]],
+    ["esp:D21",     "lcd1:SDA",     "blue",   ["h50","v-140"]],
+    ["esp:D22",     "lcd1:SCL",     "yellow", ["h60","v-120"]],
+
+    ["esp:3V3",     "pot_N:VCC",    "red",    ["h-170","v260"]],
+    ["esp:GND.1",   "pot_N:GND",    "black",  ["h-190","v280"]],
+    ["esp:VP",      "pot_N:SIG",    "orange", ["h-150","v240"]],
+
+    ["esp:3V3",     "pot_P:VCC",    "red",    ["h-170","v345"]],
+    ["esp:GND.1",   "pot_P:GND",    "black",  ["h-190","v365"]],
+    ["esp:VN",      "pot_P:SIG",    "orange", ["h-150","v325"]],
+
+    ["esp:3V3",     "pot_K:VCC",    "red",    ["h-170","v430"]],
+    ["esp:GND.1",   "pot_K:GND",    "black",  ["h-190","v450"]],
+    ["esp:D34",     "pot_K:SIG",    "orange", ["h-150","v410"]],
+
+    ["esp:3V3",     "pot_PH:VCC",   "red",    ["h-170","v515"]],
+    ["esp:GND.1",   "pot_PH:GND",   "black",  ["h-190","v535"]],
+    ["esp:D35",     "pot_PH:SIG",   "orange", ["h-150","v495"]],
+
+    ["esp:3V3",     "pot_RAIN:VCC", "red",    ["h-170","v600"]],
+    ["esp:GND.1",   "pot_RAIN:GND", "black",  ["h-190","v620"]],
+    ["esp:D32",     "pot_RAIN:SIG", "orange", ["h-150","v580"]],
+
+    ["esp:D26",     "res_green:1",  "green",  ["h90","v-60"]],
+    ["res_green:2", "led_green:A",  "green",  ["h10","v0"]],
+    ["led_green:C", "esp:GND.1",    "black",  ["h30","v100"]],
+
+    ["esp:D27",     "res_red:1",    "red",    ["h90","v-20"]],
+    ["res_red:2",   "led_red:A",    "red",    ["h10","v0"]],
+    ["led_red:C",   "esp:GND.1",    "black",  ["h30","v120"]]
+  ],
+
+  "dependencies": {}
+}
